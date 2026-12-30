@@ -33,7 +33,7 @@ export function parseHeader(
 }
 
 export function parseListIdentifiersResponse(
-  childNodeList: NodeListOf<ChildNode>,
+  childNodeList: Iterable<ChildNode>,
 ): OaiPmhListResponse<OaiPmhHeader> {
   const [helper, listIdentifiersRecord] = parseOaiPmh(
     childNodeList,

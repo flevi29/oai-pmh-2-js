@@ -5,7 +5,7 @@ import {
 import { ParserHelper } from "./helper/parse-helper.ts";
 
 export function parseOaiPmh(
-  childNodeList: NodeListOf<ChildNode>,
+  childNodeList: Iterable<ChildNode>,
   oaiPmhMethodKey: string,
 ) {
   const helper = new ParserHelper();

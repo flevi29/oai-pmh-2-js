@@ -1,8 +1,8 @@
-import { describe, test, expect, assert } from "vitest";
+import { describe, test, expect, assert, expectTypeOf } from "vitest";
 import { getClient, getParser } from "./util/client.ts";
 import { fetchMock } from "./util/fetch.ts";
 import { getError } from "./util/get-error.ts";
-import { OaiPmh, parseNodeList } from "#src/index";
+import { OaiPmh, parseNodeList, type XMLDOMParser } from "#src/index";
 import { DOMParser } from "linkedom";
 
 describe("base OAI-PMH data validation", () => {
@@ -21,6 +21,16 @@ describe("base OAI-PMH data validation", () => {
     );
 
     expect(error).toMatchSnapshot();
+  });
+
+  test("XML parser accepts browser and linkedom constructors", () => {
+    expectTypeOf<typeof globalThis.DOMParser>().toExtend<XMLDOMParser>();
+    expectTypeOf<typeof DOMParser>().toExtend<XMLDOMParser>();
+    expectTypeOf<
+      new () => {
+        parseFromString(xml: string, mimeType: "text/xml"): string;
+      }
+    >().not.toExtend<XMLDOMParser>();
   });
 
   test("default dom parser", () => {

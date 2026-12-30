@@ -52,7 +52,7 @@ export function parseElementNode(node: Element): ParsedXMLElement {
 }
 
 export function parseNodeListWithHelper(
-  nodeList: NodeListOf<Node>,
+  nodeList: Iterable<Node>,
   helper?: ParserHelper,
 ): XMLParseResult {
   let parseResult: XMLParseResult | undefined = undefined;
@@ -109,8 +109,9 @@ export function parseNodeListWithHelper(
 /**
  * Parses a
  * {@linkcode https://developer.mozilla.org/en-US/docs/Web/API/NodeList | NodeList}
- * of {@linkcode https://developer.mozilla.org/en-US/docs/Web/API/Node | Node}s
- * into either a record structure ({@linkcode ParsedXMLRecord}) or a string.
+ * or other iterable of
+ * {@linkcode https://developer.mozilla.org/en-US/docs/Web/API/Node | Node}s into
+ * either a record structure ({@linkcode ParsedXMLRecord}) or a string.
  *
  * Ignores `PROCESSING_INSTRUCTION_NODE`, `COMMENT_NODE` and
  * `DOCUMENT_TYPE_NODE` nodes, white space
@@ -121,14 +122,25 @@ export function parseNodeListWithHelper(
  * `CDATA_SECTION_NODE`, `PROCESSING_INSTRUCTION_NODE`, `DOCUMENT_TYPE_NODE`,
  * `COMMENT_NODE`. Will throw an error for any other types.
  */
-export function parseNodeList(nodeList: NodeListOf<Node>): XMLParseResult {
+export function parseNodeList(nodeList: Iterable<Node>): XMLParseResult {
   return parseNodeListWithHelper(nodeList);
 }
 
-export function getXMLParser(
-  domParser: typeof DOMParser,
-): (xml: string) => XMLDocument {
+/**
+ * Constructor for an XML parser. Only the XML MIME type and an iterable of
+ * child nodes are required, not the entire browser Document API.
+ */
+export type XMLDOMParser = new () => {
+  parseFromString(
+    xml: string,
+    mimeType: "text/xml",
+  ): {
+    childNodes: Iterable<ChildNode>;
+  };
+};
+
+export function getXMLParser(domParser: XMLDOMParser) {
   const parser = new domParser();
   // TODO: https://developer.mozilla.org/en-US/docs/Web/API/DOMParser/parseFromString#error_handling
-  return (xml) => parser.parseFromString(xml, "text/xml");
+  return (xml: string) => parser.parseFromString(xml, "text/xml");
 }

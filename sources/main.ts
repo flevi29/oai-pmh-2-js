@@ -14,7 +14,7 @@ const URL_LIST_URL =
   "https://www.openarchives.org/pmh/registry/ListFriends_HISTORICAL_2025-10-08.xml";
 
 /** Has side effect of logging remaining URLs. */
-function* parseBaseURLs(childNodeList: NodeListOf<ChildNode>) {
+function* parseBaseURLs(childNodeList: Iterable<ChildNode>) {
   const helper = new ParserHelper();
 
   const xmlRecord = helper.parseChildNodeListToXMLRecord(childNodeList);
@@ -82,7 +82,7 @@ async function writeDateFile(date: Date) {
 }
 
 async function fetchUrls() {
-  const parse = getXMLParser(DOMParser as typeof globalThis.DOMParser);
+  const parse = getXMLParser(DOMParser);
 
   const response = await fetch(URL_LIST_URL);
 
@@ -108,7 +108,7 @@ try {
   for (const url of await fetchUrls()) {
     const releaseLock = await semaphore.acquireLock();
 
-    testAllMethodsAndGetInfo(url, DOMParser as typeof globalThis.DOMParser)
+    testAllMethodsAndGetInfo(url, DOMParser)
       .then(async ({ accessControlAllowOrigin, repositoryName }) => {
         await appendOkFile({ url, repositoryName, accessControlAllowOrigin });
       })

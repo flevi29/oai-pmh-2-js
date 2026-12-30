@@ -44,7 +44,7 @@
  * import { DOMParser } from "linkedom";
  * new OaiPmh({
  *   baseUrl: "https://www.tethys.at/oai",
- *   domParser: DOMParser as typeof globalThis.DOMParser,
+ *   domParser: DOMParser,
  * });
  * ```
  *
@@ -119,7 +119,7 @@
 
 export * from "./oai-pmh.ts";
 
-export { parseNodeList } from "./parser/xml-parser.ts";
+export { parseNodeList, type XMLDOMParser } from "./parser/xml-parser.ts";
 
 export * from "./error/error-response.ts";
 export * from "./error/error.ts";

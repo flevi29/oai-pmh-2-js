@@ -2,7 +2,7 @@ import { parseOaiPmh } from "./base-oai-pmh.ts";
 import type { OaiPmhIdentify } from "./model/identify.ts";
 
 export function parseIdentify(
-  childNodeList: NodeListOf<ChildNode>,
+  childNodeList: Iterable<ChildNode>,
 ): OaiPmhIdentify {
   const [helper, identify] = parseOaiPmh(childNodeList, "Identify");
 

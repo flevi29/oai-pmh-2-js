@@ -1,5 +1,5 @@
 /// <reference lib="ESNEXT" />
-import { OaiPmh } from "oai-pmh-2-js/index";
+import { OaiPmh, type XMLDOMParser } from "oai-pmh-2-js/index";
 
 async function wrapError<T extends (...params: any[]) => any>(
   fn: T,
@@ -14,7 +14,7 @@ async function wrapError<T extends (...params: any[]) => any>(
 
 export async function testAllMethodsAndGetInfo(
   url: string,
-  domParser?: typeof DOMParser,
+  domParser?: XMLDOMParser,
 ): Promise<{
   accessControlAllowOrigin?: string | null;
   repositoryName: string;
