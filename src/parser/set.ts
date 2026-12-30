@@ -6,7 +6,7 @@ import {
 } from "./resumption-token.ts";
 
 export function parseListSetsResponse(
-  childNodeList: NodeListOf<ChildNode>,
+  childNodeList: Iterable<ChildNode>,
 ): OaiPmhListResponse<OaiPmhSet> {
   const [helper, listSetsRecord] = parseOaiPmh(childNodeList, "ListSets");
 

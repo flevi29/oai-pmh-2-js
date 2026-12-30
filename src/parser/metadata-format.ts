@@ -2,7 +2,7 @@ import { parseOaiPmh } from "./base-oai-pmh.ts";
 import type { OaiPmhMetadataFormat } from "./model/metadata-format.ts";
 
 export function parseListMetadataFormats(
-  childNodeList: NodeListOf<ChildNode>,
+  childNodeList: Iterable<ChildNode>,
 ): OaiPmhMetadataFormat[] {
   const [helper, listMetadataFormatsRecord] = parseOaiPmh(
     childNodeList,

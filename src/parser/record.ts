@@ -25,7 +25,7 @@ function parseRecord(
 }
 
 export function parseGetRecordResponse(
-  childNodeList: NodeListOf<ChildNode>,
+  childNodeList: Iterable<ChildNode>,
 ): OaiPmhRecord {
   const [helper, getRecordRecord] = parseOaiPmh(childNodeList, "GetRecord");
 
@@ -37,7 +37,7 @@ export function parseGetRecordResponse(
 }
 
 export function parseListRecordsResponse(
-  childNodeList: NodeListOf<ChildNode>,
+  childNodeList: Iterable<ChildNode>,
 ): OaiPmhListResponse<OaiPmhRecord> {
   const [helper, listRecordsRecord] = parseOaiPmh(childNodeList, "ListRecords");
 

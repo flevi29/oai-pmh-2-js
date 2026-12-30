@@ -1,4 +1,4 @@
-import { getXMLParser } from "./xml-parser.ts";
+import { getXMLParser, type XMLDOMParser } from "./xml-parser.ts";
 import {
   OaiPmhInnerValidationError,
   OaiPmhValidationError,
@@ -21,7 +21,7 @@ export type OaiPmhParserParameters = {
    * A DOMParser implementation (required in environments like Node.js where
    * DOMParser is not available).
    */
-  domParser?: typeof DOMParser;
+  domParser?: XMLDOMParser;
 };
 
 function safeGetDOMParser(): typeof DOMParser {
@@ -39,7 +39,7 @@ export function getOaiPmhParser({ domParser }: OaiPmhParserParameters) {
 
   function errorWrapper<TReturn>(
     xml: string,
-    callback: (childNodes: NodeListOf<ChildNode>) => TReturn,
+    callback: (childNodes: Iterable<ChildNode>) => TReturn,
   ): NoInfer<TReturn> {
     const { childNodes } = parseXML(xml);
 

@@ -18,7 +18,7 @@ export class ParserHelper {
     return new ParserHelper(`${this.#path}.${newPath}`);
   }
 
-  parseChildNodeListToXMLRecord(childNodeList: NodeListOf<ChildNode>) {
+  parseChildNodeListToXMLRecord(childNodeList: Iterable<ChildNode>) {
     const xmlRecord = parseNodeListWithHelper(childNodeList, this);
 
     if (typeof xmlRecord !== "object") {
